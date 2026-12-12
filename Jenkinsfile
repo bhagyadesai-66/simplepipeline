@@ -2,14 +2,15 @@ pipeline {
     agent any
 
     stages {
-        stage('Build') {
+        stage('Checkout') {
             steps {
-                echo 'Build started successfully'
+                checkout scm
             }
         }
 
         stage('Compile & Run Java') {
             steps {
+                bat 'dir'
                 bat 'javac HelloWorld.java'
                 bat 'java HelloWorld'
             }
