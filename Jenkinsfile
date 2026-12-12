@@ -8,9 +8,10 @@ pipeline {
             }
         }
 
-        stage('Hello World') {
+        stage('Compile & Run Java') {
             steps {
-                echo 'Hello World!'
+                bat 'javac HelloWorld.java'
+                bat 'java HelloWorld'
             }
         }
 
@@ -18,6 +19,12 @@ pipeline {
             steps {
                 echo 'Testing completed successfully'
             }
+        }
+    }
+
+    post {
+        success {
+            echo 'BUILD SUCCESSFUL!'
         }
     }
 }
